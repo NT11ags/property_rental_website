@@ -1,0 +1,12 @@
+.git
+.idea
+.vscode
+*.iml
+*.iws
+*.ipr
+target/
+dump.sql
+info.txt
+notes.md
+src/main/resources/application-local.properties
+.env

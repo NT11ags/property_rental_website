@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example House Rental Company</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/images/logo.png">
+  <style>
+    :root{
+      --primary:#0b6b6b;
+      --accent:#ff6b63;
+      --muted:#6b7280;
+    }
+    body{ font-family:Inter,system-ui,Arial; color:#072029; margin:0; background:#fff; }
+    .site-width{ max-width:1200px; margin:0 auto; padding:0 20px; }
+
+    /* Navbar */
+    .site-nav{ padding:2px 0; }
+    .navbar-brand img{ height:140px; margin-right:12px; }
+    .navbar-brand strong{ color:var(--primary); font-weight:700; }
+    .nav-link{ font-size:22px; font-weight:600; }
+
+    /* Hero */
+    .hero{
+      background: linear-gradient(180deg, rgba(11,107,107,0.06), rgba(243,246,255,0.8)), url('/images/terraced_houses_2.jpg') center/cover no-repeat;
+      padding:120px 0 80px;
+      text-align:center;
+      color:#fff;
+      position:relative;
+    }
+    .hero .overlay{ position:absolute; inset:0; background:rgba(3,30,33,0.18); }
+    .hero .hero-inner{ position:relative; z-index:2; max-width:900px; margin:0 auto; }
+    .hero h1{ font-size:48px; font-weight:600; margin-bottom:12px; color:#fff; text-shadow:0 6px 18px rgba(3,30,33,0.12); }
+    .hero p.lead{ font-size:18px; color:rgba(255,255,255,0.95); margin-bottom:28px; }
+
+    .btn-accent{ background:var(--accent); border:none; color:#fff; padding:12px 28px; border-radius:8px; font-weight:600; }
+
+    /* Filter Section */
+    .filter-section{ background:#f9fafb; padding:40px 0; border-bottom:1px solid #e5e7eb; }
+    .filter-section .site-width{ display:flex; flex-direction:column; align-items:center; }
+    .filter-container{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; width:100%; max-width:900px; margin-bottom:20px; }
+    .filter-group{ display:flex; flex-direction:column; }
+    .filter-group label{ font-weight:600; color:#1f2b3a; margin-bottom:6px; font-size:14px; }
+    .filter-group select{ padding:10px 12px; border:1px solid #d1d5db; border-radius:6px; font-size:14px; background:#fff; color:#6b7280; cursor:pointer; }
+    .filter-group select:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(11,107,107,0.1); }
+    .filter-btn{ background:var(--primary); border:none; color:#fff; padding:10px 28px; border-radius:6px; font-weight:600; cursor:pointer; align-self:flex-end; margin-top:22px; }
+    .filter-btn:hover{ background:#084f4f; }
+    .no-results{ text-align:center; padding:40px 20px; color:var(--muted); font-size:18px; }
+
+    /* How it works */
+    .how{ padding:64px 0; text-align:center; }
+    .how h2{ font-size:36px; margin-bottom:36px; color:#1f2b3a; }
+    .how .step{ max-width:280px; margin:0 auto; }
+    .how .icon{
+      width:120px; height:120px; border-radius:999px; background:#241c45; display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+      color:#fff; font-weight:700; font-size:24px;
+    }
+    .how p.small{ color:var(--muted); font-size:14px; }
+
+    /* Banner */
+    .mid-banner{
+      background: url('/images/terraced_houses.jpg') center/cover no-repeat;
+      padding:80px 0; color:#fff; text-align:center; position:relative;
+    }
+    .mid-banner .overlay{ position:absolute; inset:0; background:rgba(3,30,33,0.36); }
+    .mid-banner .inner{ position:relative; z-index:2; max-width:900px; margin:0 auto; }
+
+    /* Products */
+    .products{ padding:56px 0; text-align:center; }
+    .products h2{ font-size:34px; margin-bottom:28px; color:#241c45; }
+    .product-card img{ width:100%; height:210px; object-fit:cover; border-radius:6px; }
+    .product-card h5{ margin-top:16px; letter-spacing:2px; color:#241c45; font-weight:700; }
+    .product-card p{ color:var(--muted); }
+
+    footer{ padding:36px 0; text-align:center; color:var(--muted); font-size:14px; }
+    @media (max-width:767px){
+      .hero h1{ font-size:32px; }
+      .how .icon{ width:96px; height:96px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-width site-nav">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid p-0 d-flex align-items-center">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="/images/logo.png" alt="logo">
+        </a>
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-inner">
+      <h1>An Example House Rental Company, which rents houses out to folk in an example Town.</h1>
+      <p class="lead">This paragraph should describe the company's mission and values. It should describe how they aim to do business, and what makes them different.</p>
+      <img src="/images/logo.png" alt="House Rental Company Logo" style="max-width: 500px; width: 100%; height: auto; margin-top: 30px;">
+      <a class="btn btn-accent" href="index.html">Rent Now</a>
+    </div>
+  </section>
+
+  <!-- Filter and Properties Section -->
+  <section class="filter-section">
+      <div class="site-width">
+          <h2 style="width:100%; text-align:left; margin-bottom:30px; color:#241c45;">Find Your Property</h2>
+
+          <div class="filter-container">
+
+              <div class="filter-group">
+                  <label for="property-type">Property Type</label>
+                  <select id="property-type">
+                      <option value="">All Types</option>
+                  </select>
+              </div>
+
+              <div class="filter-group">
+                  <label for="bedrooms">Number of Bedrooms</label>
+                  <select id="bedrooms">
+                      <option value="">Any</option>
+                  </select>
+              </div>
+
+              <div class="filter-group">
+                  <label for="location">Location</label>
+                  <select id="location">
+                      <option value="">All Locations</option>
+                  </select>
+              </div>
+
+              <div class="filter-group">
+                  <label for="rent-price">Rent Price</label>
+                  <select id="rent-price">
+                      <option value="">Any Price</option>
+                  </select>
+              </div>
+
+          </div>
+
+          <button class="filter-btn" id="apply-filters">Apply Filters</button>
+      </div>
+  </section>
+
+  <!-- Properties Display -->
+  <section class="products">
+    <div class="site-width">
+      <div class="row g-4" id="property-list"></div>
+      <div id="no-results" class="no-results" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how">
+    <div class="container site-width">
+      <h2>Why choose us?</h2>
+      <div class="row gx-4">
+        <div class="col-md-4">
+          <div class="step">
+            <div class="icon">1</div>
+            <h5>FRIENDLY LANDLORD</h5>
+            <p class="small">We have a family ourselves, with both parents working, so we know how busy life gets.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step">
+            <div class="icon">2</div>
+            <h5>QUICK SERVICING</h5>
+            <p class="small">This is a family business, so everyone involved really cares. We'll get any issues sorted, fast.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step">
+            <div class="icon">3</div>
+            <h5>QUALITY HOUSING</h5>
+            <p class="small">These houses are investments for us, so we only chose decent living spaces.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mid banner -->
+  <section class="mid-banner">
+    <div class="overlay"></div>
+    <div class="inner">
+      <h2 style="font-size:40px; margin-bottom:10px;">Ready to get started?</h2>
+      <p style="font-size:18px; color:rgba(255,255,255,0.95); margin-bottom:20px;">Take a look at our current properties.</p>
+      <a class="btn btn-accent" href="index.html">Rent Now</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="site-width">© House Rental Company — All Rights Reserved</div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const API = "http://localhost:7000/properties";
+    let allProperties = [];
+
+    function displayProperties(properties) {
+        const list = document.getElementById("property-list");
+        const noResults = document.getElementById("no-results");
+
+        if (properties.length === 0) {
+            list.innerHTML = "";
+            noResults.style.display = "block";
+            noResults.textContent = "No properties match your filters. Please try different criteria.";
+        } else {
+            noResults.style.display = "none";
+            list.innerHTML = "";
+            properties.forEach(e => {
+                list.innerHTML += `
+                <div class="col-md-4">
+                    <a href="property.html?id=${e.id}" class="text-decoration-none text-reset">
+                    <div class="product-card text-center">
+                        <img src="/images/${e.photos}" alt="${e.address}">
+                          <!-- <h5>Image source: /images/${e.photos}</h5> -->
+                        <h5>${e.address}</h5>
+                        <p>${e.description}</p>
+                        <div style="font-size:14px; color:var(--muted); margin-bottom:8px;">
+                            ${e.propertyType ? '<span style="display:block;">' + (e.propertyType === 'C' ? 'Commercial' : e.propertyType === 'R' ? 'Residential' : e.propertyType) + '</span>' : ''}
+                            ${e.bedrooms ? '<span style="display:block;">' + e.bedrooms + ' bed(s)</span>' : ''}
+                            ${e.location ? '<span style="display:block;">' + e.location + '</span>' : ''}
+                            ${e.rent ? '<span style="display:block; font-weight:600; color:#ff6b63;">£' + e.rent.toFixed(2) + '/month</span>' : ''}
+                        </div>
+                        <a class="btn btn-accent mt-3" href="property.html?id=${e.id}">Rent Now</a>
+                    </div>
+                    </a>
+                </div>
+                `;
+            });
+        }
+    }
+
+    function filterProperties() {
+        const propertyType = document.getElementById("property-type").value.toLowerCase();
+        const bedrooms = document.getElementById("bedrooms").value;
+        const location = document.getElementById("location").value.toLowerCase();
+        const rentPrice = document.getElementById("rent-price").value;
+
+        const filtered = allProperties.filter(property => {
+            // Filter by property type
+            if (propertyType && property.propertyType?.toLowerCase() !== propertyType) {
+                return false;
+            }
+
+            // Filter by bedrooms
+            if (bedrooms && property.bedrooms !== bedrooms) {
+                return false;
+            }
+
+            // Filter by location
+            if (location && property.location && property.location.toLowerCase() !== location) {
+                return false;
+            }
+
+            // Filter by rent price - only filter if rent value exists and price filter is selected
+            if (rentPrice && property.rent !== null && property.rent !== undefined) {
+                const rent = property.rent;
+                const [minStr, maxStr] = rentPrice.split('-');
+                const min = parseInt(minStr);
+                const max = maxStr ? parseInt(maxStr) : Infinity;
+
+                if (rent < min || rent > max) {
+                    return false;
+                }
+            } else if (rentPrice && (property.rent === null || property.rent === undefined)) {
+                // If rent filter is selected but property has no rent, exclude it
+                return false;
+            }
+
+            return true;
+        });
+
+        displayProperties(filtered);
+    }
+
+    function loadProperties() {
+        fetch(API)
+            .then(r => r.json())
+            .then(data => {
+                allProperties = data;
+                populateFilters();
+                displayProperties(data);
+            })
+            .catch(err => {
+                console.error("Error loading properties:", err);
+                document.getElementById("property-list").innerHTML = "";
+                document.getElementById("no-results").style.display = "block";
+                document.getElementById("no-results").textContent = "Error loading properties. Please try again later.";
+            });
+    }
+
+    function populateFilters() {
+        const types = new Set();
+        const bedrooms = new Set();
+        const locations = new Set();
+        const rents = [];
+
+        allProperties.forEach(p => {
+            if (p.propertyType) types.add(p.propertyType);
+            if (p.bedrooms) bedrooms.add(p.bedrooms);
+            if (p.location) locations.add(p.location);
+            if (p.rent) rents.push(p.rent);
+        });
+
+        // Property Type
+        const typeSelect = document.getElementById("property-type");
+        types.forEach(t => typeSelect.innerHTML += `<option value="${t}">${t}</option>`);
+
+        // Bedrooms
+        const bedSelect = document.getElementById("bedrooms");
+        [...bedrooms].sort((a,b)=>a-b).forEach(b => {
+            bedSelect.innerHTML += `<option value="${b}">${b} Bedroom</option>`;
+        });
+
+        // Location
+        const locSelect = document.getElementById("location");
+        locations.forEach(l => {
+            locSelect.innerHTML += `<option value="${l.toLowerCase()}">${l}</option>`;
+        });
+
+        // Rent ranges (auto bucket)
+        const priceSelect = document.getElementById("rent-price");
+        if (rents.length) {
+            const min = Math.min(...rents);
+            const max = Math.max(...rents);
+
+            const step = 500;
+            for (let i = Math.floor(min/step)*step; i <= max; i += step) {
+                priceSelect.innerHTML += `<option value="${i}-${i+step}">£${i} - £${i+step}</option>`;
+            }
+        }
+    }
+
+    // Event listener for apply filters button
+    document.getElementById("apply-filters").addEventListener("click", filterProperties);
+
+    // Load properties on page load
+    loadProperties();
+</script>
+</body>
+</html>

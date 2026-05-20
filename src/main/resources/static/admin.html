@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Example House Rental Company</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/images/logo.png">
+<style>
+/* Make brand green and consistent across pages */
+.navbar-brand, .navbar-brand * {
+  color: #0a6b66 !important;
+  font-weight: 700;
+}
+
+/* Consistent navbar spacing */
+.navbar {
+  margin-top: 16px !important;
+  margin-bottom: 16px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+/* Ensure navbar container padding is identical on all pages */
+.container-fluid.p-0 {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Keep nav links visually consistent */
+.navbar .nav-link {
+  color: #4b5563 !important;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.navbar .nav-link:hover { color: #0a6b66 !important; }
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body{
+            margin:0;
+            min-height:100vh;
+            background: linear-gradient(135deg, #f6fbff 0%, #eaf8f2 50%, #f3f6ff 100%);
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #072029;
+        }
+        .container{
+            max-width:1000px;
+            margin:24px auto;
+            padding:0 16px;
+        }
+        .card{ background: rgba(255,255,255,0.9); border-radius:12px; box-shadow:0 8px 24px rgba(7,32,41,0.06); border:none; padding:16px; }
+        .property-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(7,32,41,0.04);
+        }
+        h1,h2,h3,h4{ color:#042c31; margin-top:0; }
+        .navbar{ background:transparent !important; padding:0; margin-bottom:16px; }
+        .navbar-brand{ font-weight:700; color:#0a6b66 !important; }
+        .nav-link{ color:#4b5563 !important; }
+        .nav-link:hover{ color:#0a6b66 !important; }
+    </style>
+</head>
+<body class="container py-4">
+
+<nav class="navbar navbar-expand-lg navbar-light mb-4 rounded">
+  <div class="container-fluid p-0">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="/images/logo.png" alt="logo" style="height:140px; width:auto; margin-right:16px;">
+      
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsMain" aria-controls="navbarsMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarsMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<h2 class="mb-3">All Properties</h2>
+
+<div id="property-list" class="d-flex flex-column gap-3"></div>
+
+<hr>
+
+<h2 class="mb-3 pt-4">Add Property</h2>
+
+<form id="addForm" class="row g-3 mb-4">
+  <div class="col-md-3">
+    <input type="text" id="address" class="form-control" placeholder="Address" required>
+  </div>
+  <div class="col-md-3">
+    <input type="text" id="description" class="form-control" placeholder="Description" required>
+  </div>
+  <div class="col-md-2">
+    <input type="text" id="bedrooms" class="form-control" placeholder="Bedrooms" required>
+  </div>
+  <div class="col-md-3">
+    <input type="text" id="photos" class="form-control" placeholder="Photos" required>
+  </div>
+  <div class="col-md-1 d-grid">
+    <button type="submit" class="btn btn-primary">Add</button>
+  </div>
+</form>
+
+<hr>
+
+<h2 class="mb-3 pt-4">Remove Property</h2>
+
+<form id="deleteForm" class="row g-3 mb-4">
+  <div class="col-md-3">
+    <input type="number" id="idToDelete" class="form-control" placeholder="Property ID" required>
+  </div>
+  <div class="col-md-1 d-grid">
+    <button type="submit" class="btn btn-danger">Delete</button>
+  </div>
+</form>
+
+<script>
+    const API = "http://localhost:7000/properties";
+
+    function loadProperties() {
+        fetch(API)
+            .then(r => r.json())
+            .then(data => {
+                const list = document.getElementById("property-list");
+                list.innerHTML = "";
+                data.forEach(e => {
+                    list.innerHTML += `
+                    <a href="property.html?id=${e.id}" class="text-decoration-none text-reset">
+                    <div class="card p-3 shadow-sm w-100">
+                        <div class="row g-3 align-items-center">
+                        <div class="col-md-4">
+                            <img src="/images/${e.photos}" class="property-img" alt="${e.address}">
+                        </div>
+                        <div class="col-md-8">
+                            <h5>${e.address} <small class="text-muted">(#${e.id})</small></h5>
+                            <p>${e.description}</p>
+                            <p>${e.bedrooms} bedrooms</p>
+                        </div>
+                        </div>
+                    </div>
+                    </a>
+                    `;
+                });
+            });
+    }
+
+    document.getElementById("addForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const property = {
+            address: document.getElementById("address").value,
+            description: document.getElementById("description").value,
+            bedrooms: document.getElementById("bedrooms").value,
+            photos: document.getElementById("photos").value
+        };
+
+        fetch(API, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(property)
+        })
+        .then(() => {
+            document.getElementById("addForm").reset();
+            loadProperties();
+        });
+    });
+
+    document.getElementById("deleteForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const id = document.getElementById("idToDelete").value;
+        if (!id) return;
+
+        fetch(API + "/" + id, {
+            method: "DELETE"
+        })
+        .then(() => {
+            document.getElementById("deleteForm").reset();
+            loadProperties();
+        });
+    });
+
+    loadProperties();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
