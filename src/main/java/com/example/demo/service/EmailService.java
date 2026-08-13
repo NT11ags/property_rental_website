@@ -13,7 +13,7 @@ public class EmailService {
 
     public void sendContactEmail(String name, String email, String message) {
         SimpleMailMessage mailMessage = new SimpleMailMessage();
-        mailMessage.setTo("housecompanyrentaltest@gmail.com");
+        mailMessage.setTo("houserentalcompanytest@gmail.com");
         mailMessage.setFrom(email);
         mailMessage.setSubject("New Contact Form Submission from " + name);
         mailMessage.setText("Name: " + name + "\n\nEmail: " + email + "\n\nMessage:\n" + message);
